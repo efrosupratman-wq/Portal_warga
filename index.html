@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Portal Warga - Komunitas Wae Rua</title>
+  <style>
+    :root {
+      --blue-btn: #2575fc;
+      --tile-bg: #dbe9fc;
+      --tile-icon-bg: #5890e8;
+      --page-bg: #f3f7fc;
+      --white: #ffffff;
+      --text-dark: #162232;
+      --text-muted: #64748b;
+      --border: #dce6f2;
+      --red: #dc2626;
+      --green: #16a34a;
+      --nav-accent: #4f46e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #cfdbe9;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: var(--page-bg);
+      position: relative;
+      box-shadow: 0 14px 42px rgba(15, 23, 42, 0.18);
+      overflow-x: hidden;
+    }
+
+    /* ================= LOGIN WARGA ================= */
+    #wargaLoginView {
+      min-height: 100vh;
+      padding: 28px 20px 36px;
+      background: linear-gradient(170deg, #6596d9 0%, #3d6cb0 52%, #244577 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-org-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .logo-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+      display: none;
+    }
+
+    .logo-badge .fb-txt {
+      font-size: 16px;
+      font-weight: 800;
+      color: #244577;
+    }
+
+    .login-org-name {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .login-org-sub {
+      font-size: 11.5px;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .login-box {
+      background: #ffffff;
+      color: var(--text-dark);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22);
+    }
+
+    .login-box h2 {
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      color: #1e3a66;
+      margin-bottom: 4px;
+    }
+
+    .login-box .hint {
+      font-size: 12px;
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .input-wrap {
+      margin-bottom: 14px;
+    }
+
+    .input-wrap label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 14px;
+      color: var(--text-dark);
+      outline: none;
+      background: #f8fafc;
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--blue-btn);
+      background: #fff;
+    }
+
+    .btn-login-submit {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+    }
+
+    .login-error {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red);
+      min-height: 18px;
+    }
+
+    /* ================= PORTAL UTAMA WARGA ================= */
+    #wargaMainView {
+      display: none;
+      padding-bottom: 94px;
+    }
+
+    .top-banner {
+      background: linear-gradient(180deg, #6899dc 0%, #3d6cb0 68%, #e9f1fb 68%, #f3f7fc 100%);
+      padding: 16px 16px 6px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .user-greet {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .user-greet .greet-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-greet .greet-sub {
+      font-size: 11.5px;
+      color: #e2e8f0;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .switch-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #1b2838;
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+    }
+
+    .switch-opt {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      color: #94a3b8;
+    }
+
+    .switch-opt.on-active {
+      background: #4ea8de;
+      color: #0b192c;
+    }
+
+    .switch-opt.off-active {
+      background: #64748b;
+      color: #fff;
+    }
+
+    .bell-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .bell-dot {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fb7185;
+    }
+
+    .progress-hero-card {
+      background: linear-gradient(125deg, #25364c 0%, #162233 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 12px 24px rgba(21, 34, 50, 0.24);
+    }
+
+    .donut-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: conic-gradient(#22c55e var(--pct, 75%), rgba(255, 255, 255, 0.16) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .donut-inner {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #1b2838;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .progress-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .progress-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .progress-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-track {
+      height: 6px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 75%;
+      background: #22c55e;
+      border-radius: 999px;
+    }
+
+    .btn-lanjut {
+      background: var(--blue-btn);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      float: right;
+    }
+
+    .pad-x {
+      padding: 0 16px;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 10px;
+    }
+
+    .sec-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .sec-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2563eb;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .menu-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .menu-item-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .menu-square {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--tile-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
+    }
+
+    .menu-item-btn.active-tile .menu-square {
+      background: #1e3a66;
+      box-shadow: 0 6px 14px rgba(30, 58, 102, 0.25);
+    }
+
+    .menu-ico-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--tile-icon-bg);
+      color: #fff;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-badge-green {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #22c55e;
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 6px;
+    }
+
+    .menu-badge-red {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .menu-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.2;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 12px 0 6px;
+    }
+
+    .dot-pill {
+      width: 18px;
+      height: 5px;
+      border-radius: 999px;
+      background: #94a3b8;
+    }
+
+    .dot-round {
+      width: 6px;
+      height: 5px;
+      border-radius: 999px;
+      background: #cbd5e1;
+    }
+
+    .h-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .h-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .period-card {
+      min-width: 142px;
+      background: linear-gradient(135deg, #27394f 0%, #162232 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(22, 34, 50, 0.16);
+    }
+
+    .period-card .p-title {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .period-card .p-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .period-card .p-foot {
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #60a5fa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .info-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-ok {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .badge-wait {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .btn-eye-pill {
+      background: #eef6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .btn-sinkron-profil {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-keluar-warga {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: var(--red);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* ================= MODAL LAPORAN PESTA WARGA ================= */
+    .warga-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 120;
+    }
+
+    .warga-modal-backdrop.open {
+      display: flex;
+    }
+
+    .warga-modal-card {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.35);
+    }
+
+    .kop-warga-box {
+      border-bottom: 2px solid #1e293b;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kop-warga-logo {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 3px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .kop-warga-center {
+      flex: 1;
+      text-align: center;
+    }
+
+    .kop-warga-org {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+
+    .kop-warga-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e3a66;
+      margin-top: 2px;
+    }
+
+    .kop-warga-sub {
+      font-size: 10.5px;
+      color: #334155;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .rekap-warga-grid {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .rekap-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+    }
+
+    .mini-tbl-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .mini-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .mini-tbl th, .mini-tbl td {
+      border: 1px solid var(--border);
+      padding: 6px 7px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .mini-tbl th {
+      background: #eef4fc;
+      color: #1e3a66;
+      font-weight: 700;
+    }
+
+    .mini-tbl th.num, .mini-tbl td.num {
+      text-align: right;
+    }
+
+    .modal-btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-m-close {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-m-dl {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: none;
+      background: #0f766e;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-m-print {
+      flex: 1.2;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* ================= MOBILE BOTTOM NAV (ACTIVE FLOATING CIRCLE) ================= */
+    .bottom-dock {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 420px;
+      height: 62px;
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 60;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      padding: 0 6px;
+    }
+
+    .dock-btn {
+      border: none;
+      background: transparent;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #64748b;
+      font-size: 17px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .dock-ico-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .dock-btn .dock-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .dock-btn.active {
+      color: var(--nav-accent);
+      transform: translateY(-10px);
+    }
+
+    .dock-btn.active .dock-ico-wrap {
+      width: 44px;
+      height: 44px;
+      background: var(--nav-accent);
+      color: #ffffff;
+      border: 4px solid #f3f7fc;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35);
+      font-size: 18px;
+    }
+
+    .dock-btn.active .dock-lbl {
+      color: #1e1b4b;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    @media print {
+      body { background: #fff !important; display: block !important; }
+      .phone-frame { max-width: 100% !important; box-shadow: none !important; background: #fff !important; }
+      #wargaLoginView, #wargaMainView, .bottom-dock, .modal-btn-row { display: none !important; }
+      .warga-modal-backdrop.open {
+        display: block !important; position: static !important; background: #fff !important; padding: 0 !important;
+      }
+      .warga-modal-card {
+        max-width: 100% !important; max-height: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- FORM LOGIN WARGA TERDAFTAR -->
+    <section id="wargaLoginView">
+      <div class="login-org-header">
+        <div class="logo-badge">
+          <img id="loginLogoImg" src="" alt="Logo Komunitas" />
+          <span class="fb-txt" id="loginLogoFb">WR</span>
+        </div>
+        <div>
+          <div class="login-org-name" id="loginOrgName">PANITIA ARISAN STOR TARIK</div>
+          <div class="login-org-sub" id="loginOrgSub">Kampung Wae Rua - RT 01 &amp; RT 02</div>
+        </div>
+      </div>
+
+      <div class="login-box">
+        <h2>Login Portal Warga</h2>
+        <div class="hint">Masuk menggunakan <strong>Nama KK</strong> &amp; <strong>No. AGT</strong> terdaftar</div>
+
+        <form id="wargaLoginForm" onsubmit="submitWargaLogin(event)">
+          <div class="input-wrap">
+            <label for="inpNamaKK">Nama KK (Terdaftar di Admin)</label>
+            <input id="inpNamaKK" type="text" placeholder="" required autocomplete="off" />
+          </div>
+          <div class="input-wrap">
+            <label for="inpNoAGT">No. AGT (Terdaftar di Admin)</label>
+            <input id="inpNoAGT" type="text" placeholder="" required autocomplete="off" />
+          </div>
+          <button type="submit" class="btn-login-submit">Masuk Portal Warga</button>
+          <div id="wargaLoginErr" class="login-error"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PORTAL WARGA UTAMA -->
+    <section id="wargaMainView">
+      <div class="top-banner">
+        <div class="top-bar">
+          <div class="user-greet">
+            <div class="logo-badge" style="width:42px;height:42px;">
+              <img id="portalLogoImg" src="" alt="Logo" />
+              <span class="fb-txt" id="portalLogoFb" style="font-size:13px;">WR</span>
+            </div>
+            <div style="min-width:0;">
+              <div class="greet-title" id="wargaHaloTitle">Halo Warga,</div>
+              <div class="greet-sub" id="wargaMemberSub">No. AGT: - · Komunitas Wae Rua</div>
+            </div>
+          </div>
+
+          <div class="top-controls">
+            <div class="switch-pill" onclick="toggleModeSwitch()" title="Mode Ringkas / Detail">
+              <span id="swOn" class="switch-opt on-active">ON</span>
+              <span id="swOff" class="switch-opt">OFF</span>
+            </div>
+            <button type="button" class="bell-btn" onclick="openWargaPage('jadwal')" title="Jadwal & Pengumuman">
+              🔔<span class="bell-dot"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-hero-card">
+          <div class="donut-ring" id="wargaDonutRing" style="--pct: 75%;">
+            <div class="donut-inner" id="wargaDonutText">75%</div>
+          </div>
+          <div class="progress-body">
+            <div class="progress-title" id="wargaProgTitle">Progres Stor Saya</div>
+            <div class="progress-sub" id="wargaProgSub">0 dari 0 Setoran Tercatat</div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="wargaProgBar"></div>
+            </div>
+            <button type="button" class="btn-lanjut" onclick="openWargaPage('setoran')">
+              Lihat Stor <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALAMAN 1: BERANDA -->
+      <div id="page-home" class="page-section active pad-x">
+        <div class="sec-header">
+          <div class="sec-title">Menu Utama</div>
+          <button type="button" class="sec-link" onclick="openWargaPage('setoran')">Semua</button>
+        </div>
+
+        <div class="menu-grid-4">
+          <button type="button" class="menu-item-btn active-tile" onclick="openWargaPage('setoran')">
+            <div class="menu-square">
+              <div class="menu-ico-box">📋</div>
+            </div>
+            <span class="menu-label">List Setoran</span>
+          </button>
+
+          <button type="button" class="menu-item-btn" onclick="openWargaPage('riwayat')">
+            <div class="menu-square">
+              <span class="menu-badge-green">NEW</span>
+              <div class="menu-ico-box">📜</div>
+            </div>
+            <span class="menu-label">Riwayat Pesta</span>
+          </button>
+
+          <button type="button" class="menu-item-btn" onclick="openWargaPage('jadwal')">
+            <div class="menu-square">
+              <span class="menu-badge-red" id="badgeJadwalCount">0</span>
+              <div class="menu-ico-box">📅</div>
+            </div>
+            <span class="menu-label">Jadwal Pesta</span>
+          </button>
+
+          <button type="button" class="menu-item-btn" onclick="openWargaLaporanPribadi()">
+            <div class="menu-square">
+              <div class="menu-ico-box">🖨️</div>
+            </div>
+            <span class="menu-label">Cetak / Unduh</span>
+          </button>
+
+          <button type="button" class="menu-item-btn" onclick="openWargaPage('jadwal')">
+            <div class="menu-square">
+              <span class="menu-badge-red" id="badgeRapatCount">0</span>
+              <div class="menu-ico-box">📝</div>
+            </div>
+            <span class="menu-label">Rapat Warga</span>
+          </button>
+
+          <button type="button" class="menu-item-btn" onclick="openWargaPage('riwayat')">
+            <div class="menu-square">
+              <div class="menu-ico-box">📁</div>
+            </div>
+            <span class="menu-label">Rekapan</span>
+          </button>
+
+          <button type="button" class="menu-item-btn" onclick="openWargaPage('profil')">
+            <div class="menu-square">
+              <div class="menu-ico-box">⊞</div>
+            </div>
+            <span class="menu-label">Profil KK</span>
+          </button>
+
+          <button type="button" class="menu-item-btn" onclick="openWargaLaporanPribadi()">
+            <div class="menu-square">
+              <div class="menu-ico-box">🧾</div>
+            </div>
+            <span class="menu-label">Slip Stor</span>
+          </button>
+        </div>
+
+        <div class="carousel-dots">
+          <span class="dot-pill"></span>
+          <span class="dot-round"></span>
+          <span class="dot-round"></span>
+        </div>
+
+        <div class="sec-header">
+          <div class="sec-title">Periode &amp; Jadwal Pesta</div>
+          <button type="button" class="sec-link" onclick="openWargaPage('jadwal')">Lihat Semua</button>
+        </div>
+        <div class="h-scroll" id="wargaPeriodCarousel"></div>
+
+        <div class="sec-header">
+          <div class="sec-title">Aktivitas Harian</div>
+          <button type="button" class="sec-link" onclick="openWargaPage('setoran')">Detail</button>
+        </div>
+        <div id="wargaDailyFeed"></div>
+      </div>
+
+      <!-- HALAMAN 2: LIST SETORAN & SUMBANGAN PRIBADI -->
+      <div id="page-setoran" class="page-section pad-x">
+        <div class="sec-header">
+          <div class="sec-title">Riwayat Stor &amp; Sumbangan Pribadi</div>
+          <button type="button" class="sec-link" onclick="openWargaLaporanPribadi()">🖨️ Cetak / Unduh</button>
+        </div>
+        <div id="wargaSetoranDetailList"></div>
+      </div>
+
+      <!-- HALAMAN 3: RIWAYAT ANGGOTA SUDAH PESTA -->
+      <div id="page-riwayat" class="page-section pad-x">
+        <div class="sec-header">
+          <div class="sec-title">Riwayat Anggota Sudah Pesta</div>
+          <button type="button" class="sec-link" onclick="openWargaLaporanPribadi()">🖨️ Laporan Saya</button>
+        </div>
+        <div id="wargaSudahPestaDetailList"></div>
+      </div>
+
+      <!-- HALAMAN 4: JADWAL PESTA & RAPAT -->
+      <div id="page-jadwal" class="page-section pad-x">
+        <div class="sec-header">
+          <div class="sec-title">Jadwal Pesta &amp; Kesepakatan</div>
+          <button type="button" class="sec-link" onclick="openWargaPage('home')">Beranda</button>
+        </div>
+        <div id="wargaJadwalDetailList"></div>
+
+        <div class="sec-header">
+          <div class="sec-title">Catatan Rapat &amp; Kesepakatan</div>
+          <button type="button" class="sec-link" onclick="openWargaPage('home')">Beranda</button>
+        </div>
+        <div id="wargaRapatDetailList"></div>
+      </div>
+
+      <!-- HALAMAN 5: PROFIL KK, SINKRON DATA & LOGOUT -->
+      <div id="page-profil" class="page-section pad-x">
+        <div class="sec-header">
+          <div class="sec-title">Profil KK Terdaftar</div>
+          <button type="button" class="sec-link" onclick="openWargaPage('home')">Beranda</button>
+        </div>
+        <div class="info-card" id="wargaProfilDetailBox"></div>
+        <button type="button" class="btn-sinkron-profil" onclick="syncWargaNow()">↻ Sinkron Data Terbaru</button>
+        <button type="button" class="btn-keluar-warga" onclick="logoutWarga()">⎋ Keluar dari Akun Warga</button>
+      </div>
+
+      <!-- BOTTOM NAVIGATION BAR (5 TAB FLOATING ACTIVE) -->
+      <nav class="bottom-dock">
+        <button type="button" class="dock-btn active" data-page="home" onclick="openWargaPage('home')">
+          <span class="dock-ico-wrap">🏠</span>
+          <span class="dock-lbl">Beranda</span>
+        </button>
+
+        <button type="button" class="dock-btn" data-page="setoran" onclick="openWargaPage('setoran')">
+          <span class="dock-ico-wrap">📋</span>
+          <span class="dock-lbl">Setoran</span>
+        </button>
+
+        <button type="button" class="dock-btn" data-page="riwayat" onclick="openWargaPage('riwayat')">
+          <span class="dock-ico-wrap">📜</span>
+          <span class="dock-lbl">Riwayat</span>
+        </button>
+
+        <button type="button" class="dock-btn" data-page="jadwal" onclick="openWargaPage('jadwal')">
+          <span class="dock-ico-wrap">📅</span>
+          <span class="dock-lbl">Jadwal</span>
+        </button>
+
+        <button type="button" class="dock-btn" data-page="profil" onclick="openWargaPage('profil')">
+          <span class="dock-ico-wrap">👤</span>
+          <span class="dock-lbl">Profil</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- MODAL LAPORAN PESTA ANGGOTA -->
+    <div id="wargaLaporanModal" class="warga-modal-backdrop">
+      <div class="warga-modal-card" id="wargaPrintableArea">
+        <div class="kop-warga-box">
+          <img id="mKopLogo" class="kop-warga-logo" src="" alt="Logo" style="display:none;" />
+          <div class="kop-warga-center">
+            <div class="kop-warga-org" id="mKopOrg">PANITIA ARISAN STOR TARIK</div>
+            <div class="kop-warga-title" id="mKopTitle">LAPORAN RIWAYAT &amp; SUMBANGAN ANGGOTA</div>
+            <div class="kop-warga-sub" id="mKopSub"></div>
+          </div>
+        </div>
+
+        <div class="rekap-warga-grid" id="mRekapBox"></div>
+
+        <div style="font-size:12px;font-weight:800;color:#1e3a66;margin-bottom:6px;">
+          Tabel Riwayat Stor &amp; Sumbangan
+        </div>
+        <div class="mini-tbl-wrap">
+          <table class="mini-tbl">
+            <thead id="mTblHead"></thead>
+            <tbody id="mTblBody"></tbody>
+          </table>
+        </div>
+
+        <div class="modal-btn-row">
+          <button type="button" class="btn-m-close" onclick="closeWargaLaporanModal()">Tutup</button>
+          <button type="button" class="btn-m-dl" onclick="downloadWargaLaporanFile()">⬇ Unduh</button>
+          <button type="button" class="btn-m-print" onclick="window.print()">🖨️ Cetak PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_EXEC_URL = "https://script.google.com/macros/s/AKfycbxhRR6tyhG6N0-n3UbBinWrPN06KhEraDa2ZZ8m9rdmUeKkokkF3YwVqnxn6P5kZKrh/exec";
+    const ADMIN_STORE_KEY = "ARISAN_WAERUA_ADMIN_STATE_V1";
+    const WARGA_AUTH_KEY = "ARISAN_WAERUA_WARGA_AUTH_V1";
+
+    let dbState = {
+      info: {
+        Nama_Panitia: "PANITIA ARISAN STOR TARIK",
+        Judul_Laporan: "Portal Warga",
+        Alamat: "Kampung Wae Rua - RT 01 & RT 02",
+        Kontak: "",
+        Logo_Base64: ""
+      },
+      dynamicCols: ["Sate", "Lagu", "Teing_Hang", "Kepok_Tuak"],
+      anggota: [],
+      setoran: [],
+      jadwal: [],
+      rapat: [],
+      sudahPesta: []
+    };
+
+    let currentWarga = null;
+    let switchIsOn = true;
+    let lastModalHtmlSnapshot = "";
+    let lastModalFileName = "laporan-warga.html";
+
+    const fmtRp = (n) => "Rp" + (Number(n) || 0).toLocaleString("id-ID");
+    const cleanLbl = (c) => String(c).replace(/_/g, " ");
+    const normStr = (v) => String(v || "").trim().toLowerCase().replace(/\s+/g, " ");
+    const hasMeaningfulText = (v) => {
+      const t = String(v || "").trim();
+      return t !== "" && t !== "-" && t.toLowerCase() !== "null" && t.toLowerCase() !== "undefined";
+    };
+    const escTxt = (s) => String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    function loadLocalAdminSnapshot() {
+      try {
+        const raw = localStorage.getItem(ADMIN_STORE_KEY);
+        if (!raw) return false;
+        const p = JSON.parse(raw);
+        if (p.info) dbState.info = Object.assign({}, dbState.info, p.info);
+        if (Array.isArray(p.dynamicCols) && p.dynamicCols.length) dbState.dynamicCols = p.dynamicCols;
+        ["anggota", "setoran", "jadwal", "rapat", "sudahPesta"].forEach((k) => {
+          if (Array.isArray(p[k])) dbState[k] = p[k];
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function fetchAppsScriptDatabase(notify = false) {
+      try {
+        const res = await fetch(`${DB_EXEC_URL}?action=getAllData&_ts=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rawJson = await res.json();
+        const data = rawJson.data || rawJson;
+
+        if (data && typeof data === "object") {
+          if (data.info && typeof data.info === "object") {
+            dbState.info = Object.assign({}, dbState.info, data.info);
+          }
+          if (Array.isArray(data.dynamicCols) && data.dynamicCols.length) {
+            dbState.dynamicCols = data.dynamicCols;
+          }
+          ["anggota", "setoran", "jadwal", "rapat", "sudahPesta"].forEach((k) => {
+            if (Array.isArray(data[k])) {
+              dbState[k] = data[k];
+            }
+          });
+        }
+
+        applySystemLogoAndBrand();
+        if (currentWarga) {
+          syncCurrentWargaRecord();
+          renderWargaDashboard();
+        }
+        if (notify) alert("Data berhasil disinkronkan!");
+      } catch (e) {
+        loadLocalAdminSnapshot();
+        applySystemLogoAndBrand();
+        if (currentWarga) renderWargaDashboard();
+        if (notify) alert("Gagal mengambil data terbaru dari server.");
+      }
+    }
+
+    function applySystemLogoAndBrand() {
+      const info = dbState.info || {};
+      const org = info.Nama_Panitia || "PANITIA ARISAN STOR TARIK";
+      const sub = info.Alamat || "Kampung Wae Rua - RT 01 & RT 02";
+      const logo = info.Logo_Base64 || "";
+
+      document.getElementById("loginOrgName").textContent = org;
+      document.getElementById("loginOrgSub").textContent = sub;
+      document.title = `Portal Warga - ${org}`;
+
+      const loginImg = document.getElementById("loginLogoImg");
+      const loginFb = document.getElementById("loginLogoFb");
+      const portalImg = document.getElementById("portalLogoImg");
+      const portalFb = document.getElementById("portalLogoFb");
+
+      if (logo) {
+        loginImg.src = logo;
+        loginImg.style.display = "block";
+        loginFb.style.display = "none";
+
+        portalImg.src = logo;
+        portalImg.style.display = "block";
+        portalFb.style.display = "none";
+      } else {
+        loginImg.style.display = "none";
+        loginFb.style.display = "inline";
+
+        portalImg.style.display = "none";
+        portalFb.style.display = "inline";
+      }
+    }
+
+    function matchRegisteredWarga(nameInput, agtInput) {
+      const nameQ = normStr(nameInput);
+      const agtQ = normStr(agtInput);
+      if (!nameQ || !agtQ) return null;
+
+      return dbState.anggota.find((a) => {
+        const aKK = normStr(a.Nama_KK);
+        const aKepala = normStr(a.Nama_Kepala_Keluarga);
+        const aNo = normStr(a.No_Anggota);
+        const aSt = normStr(a.Status_Anggota || "Aktif");
+        const nameMatch = (aKK && aKK === nameQ) || (aKepala && aKepala === nameQ);
+        return nameMatch && aNo === agtQ && aSt !== "nonaktif";
+      }) || null;
+    }
+
+    function syncCurrentWargaRecord() {
+      if (!currentWarga) return;
+      const fresh = matchRegisteredWarga(currentWarga.Nama_KK || currentWarga.Nama_Kepala_Keluarga, currentWarga.No_Anggota);
+      if (fresh) {
+        currentWarga = fresh;
+        sessionStorage.setItem(WARGA_AUTH_KEY, JSON.stringify(currentWarga));
+      }
+    }
+
+    function submitWargaLogin(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("inpNamaKK").value.trim();
+      const agtVal = document.getElementById("inpNoAGT").value.trim();
+      const errBox = document.getElementById("wargaLoginErr");
+
+      if (!dbState.anggota.length) {
+        loadLocalAdminSnapshot();
+      }
+
+      const found = matchRegisteredWarga(nameVal, agtVal);
+      if (!found) {
+        errBox.textContent = "Nama KK atau No. AGT tidak cocok dengan anggota terdaftar.";
+        return;
+      }
+      errBox.textContent = "";
+      enterWargaPortal(found);
+    }
+
+    function enterWargaPortal(wargaObj) {
+      currentWarga = wargaObj;
+      sessionStorage.setItem(WARGA_AUTH_KEY, JSON.stringify(wargaObj));
+      document.getElementById("wargaLoginView").style.display = "none";
+      document.getElementById("wargaMainView").style.display = "block";
+      renderWargaDashboard();
+    }
+
+    function logoutWarga() {
+      currentWarga = null;
+      sessionStorage.removeItem(WARGA_AUTH_KEY);
+      document.getElementById("wargaMainView").style.display = "none";
+      document.getElementById("wargaLoginView").style.display = "flex";
+      document.getElementById("inpNamaKK").value = "";
+      document.getElementById("inpNoAGT").value = "";
+      document.getElementById("wargaLoginErr").textContent = "";
+    }
+
+    function toggleModeSwitch() {
+      switchIsOn = !switchIsOn;
+      document.getElementById("swOn").classList.toggle("on-active", switchIsOn);
+      document.getElementById("swOff").classList.toggle("off-active", !switchIsOn);
+      renderWargaDashboard();
+    }
+
+    function openWargaPage(pageKey) {
+      loadLocalAdminSnapshot();
+      renderWargaDashboard();
+      document.querySelectorAll(".page-section").forEach((sec) => sec.classList.remove("active"));
+      const target = document.getElementById("page-" + pageKey);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".dock-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.page === pageKey);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncWargaNow() {
+      loadLocalAdminSnapshot();
+      renderWargaDashboard();
+      fetchAppsScriptDatabase(true);
+    }
+
+    function sumSetoranRow(row) {
+      return (Number(row.Wajib) || 0) + dbState.dynamicCols.reduce((a, c) => a + (Number(row[c]) || 0), 0);
+    }
+
+    function getMySetoran() {
+      if (!currentWarga) return [];
+      const no = normStr(currentWarga.No_Anggota);
+      const kk = normStr(currentWarga.Nama_KK);
+      const kp = normStr(currentWarga.Nama_Kepala_Keluarga);
+      return dbState.setoran.filter((s) => {
+        const sNo = normStr(s.No_Anggota);
+        const sKK = normStr(s.Nama_KK);
+        const sPy = normStr(s.Nama_Penyumbang || s.Nama_Kepala_Keluarga);
+        return (no && sNo === no) || (kk && sKK === kk) || (kp && sPy === kp);
+      });
+    }
+
+    function getSetoranForPestaRecord(sp) {
+      const namaPesta = normStr(sp.Nama_Anggota);
+      const thKe = normStr(sp.Tahun_Ke);
+      const tgl = String(sp.Tanggal_Pesta || sp.Periode_Tanggal || "").trim();
+
+      const direct = dbState.setoran.filter((r) => {
+        const rTuan = normStr(r.Tuan_Pesta);
+        const rTgl = String(r.Periode_Tanggal || r.Tanggal_Setor || "").trim();
+        if (rTuan && rTuan === namaPesta) {
+          if (tgl && rTgl && rTgl !== tgl) return false;
+          return true;
+        }
+        return false;
+      });
+      if (direct.length) return direct;
+
+      const byThKe = thKe ? dbState.setoran.filter((r) => normStr(r.Tahun_Ke) === thKe) : [];
+      return byThKe.length ? byThKe : dbState.setoran;
+    }
+
+    function buildRekapRows(rows) {
+      let wajib = 0, aksesori = 0, beras = 0;
+      const perCol = {};
+      dbState.dynamicCols.forEach((c) => { perCol[c] = 0; });
+
+      rows.forEach((r) => {
+        wajib += Number(r.Wajib) || 0;
+        beras += Number(r.Beras_Kg) || 0;
+        dbState.dynamicCols.forEach((c) => {
+          const val = Number(r[c]) || 0;
+          perCol[c] += val;
+          aksesori += val;
+        });
+      });
+
+      return {
+        count: rows.length,
+        wajib,
+        aksesori,
+        totalUang: wajib + aksesori,
+        beras,
+        perCol
+      };
+    }
+
+    function populateLaporanModal({ judul, tuanNama, periodeText, lokasiText, catatanText, rows, fileBaseName }) {
+      const info = dbState.info || {};
+      const r = buildRekapRows(rows);
+
+      const mLogo = document.getElementById("mKopLogo");
+      if (info.Logo_Base64) {
+        mLogo.src = info.Logo_Base64;
+        mLogo.style.display = "block";
+      } else {
+        mLogo.style.display = "none";
+      }
+
+      document.getElementById("mKopOrg").textContent = info.Nama_Panitia || "PANITIA ARISAN STOR TARIK";
+      document.getElementById("mKopTitle").textContent = judul;
+      document.getElementById("mKopSub").innerHTML =
+        `<strong>Tuan Pesta / Anggota:</strong> ${escTxt(tuanNama)}<br/>` +
+        `Periode: ${escTxt(periodeText)} · Lokasi: ${escTxt(lokasiText)}<br/>` +
+        `${escTxt(info.Alamat || "")}${info.Kontak ? " · Telp/WA: " + escTxt(info.Kontak) : ""}`;
+
+      const colBreakdown = dbState.dynamicCols.map((c) =>
+        `<div><strong>${escTxt(cleanLbl(c))}:</strong> ${fmtRp(r.perCol[c])}</div>`
+      ).join("");
+
+      document.getElementById("mRekapBox").innerHTML = `
+        <div class="rekap-2col">
+          <div><strong>Jumlah Data:</strong> ${r.count} catatan</div>
+          <div><strong>Total Stor Wajib:</strong> ${fmtRp(r.wajib)}</div>
+          <div><strong>Total Tambahan:</strong> ${fmtRp(r.aksesori)}</div>
+          <div><strong>Total Uang &amp; Beras:</strong> ${fmtRp(r.totalUang)} · ${r.beras} kg</div>
+        </div>
+        <div class="rekap-2col" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">
+          ${colBreakdown}
+        </div>
+        <div style="margin-top:6px;"><strong>Catatan:</strong> ${escTxt(catatanText || "-")}</div>
+      `;
+
+      let th = `<tr><th>No</th><th>No. AGT</th><th>Nama KK</th><th>Penyumbang</th><th class="num">Wajib</th><th class="num">Beras</th>`;
+      dbState.dynamicCols.forEach((c) => { th += `<th class="num">${escTxt(cleanLbl(c))}</th>`; });
+      th += `<th class="num">Total</th><th>Tanggal</th><th>Status</th></tr>`;
+      document.getElementById("mTblHead").innerHTML = th;
+
+      document.getElementById("mTblBody").innerHTML = rows.length
+        ? rows.map((row, idx) => {
+            let tr = `<tr>
+              <td>${idx + 1}</td>
+              <td>${escTxt(row.No_Anggota || "-")}</td>
+              <td>${escTxt(row.Nama_KK || "-")}</td>
+              <td><strong>${escTxt(row.Nama_Penyumbang || row.Nama_Kepala_Keluarga || "-")}</strong></td>
+              <td class="num">${fmtRp(row.Wajib)}</td>
+              <td class="num">${Number(row.Beras_Kg) || 0} kg</td>`;
+            dbState.dynamicCols.forEach((c) => { tr += `<td class="num">${fmtRp(row[c])}</td>`; });
+            tr += `<td class="num"><strong>${fmtRp(sumSetoranRow(row))}</strong></td>
+              <td>${escTxt(row.Tanggal_Setor || "-")}</td>
+              <td>${escTxt(row.Status || "Lunas")}</td>
+            </tr>`;
+            return tr;
+          }).join("")
+        : `<tr><td colspan="${9 + dbState.dynamicCols.length}" style="text-align:center;color:#64748b;">Belum ada data riwayat tercatat.</td></tr>`;
+
+      lastModalFileName = (fileBaseName || "laporan-warga").replace(/[^a-zA-Z0-9_-]+/g, "-").toLowerCase() + ".html";
+      lastModalHtmlSnapshot = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escTxt(judul)}</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; color: #0f172a; font-size: 12px; }
+    .kop { display:flex; align-items:center; gap:12px; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:14px; }
+    .kop img { width:56px; height:56px; object-fit:contain; }
+    .kop-c { flex:1; text-align:center; }
+    .rekap { background:#f8fafc; border:1px solid #cbd5e1; padding:10px; border-radius:8px; margin-bottom:14px; line-height:1.6; }
+    table { width:100%; border-collapse:collapse; font-size:11px; }
+    th, td { border:1px solid #64748b; padding:6px 8px; text-align:left; }
+    th { background:#e2e8f0; }
+    .num { text-align:right; }
+  </style>
+</head>
+<body>
+  ${document.getElementById("wargaPrintableArea").querySelector(".kop-warga-box").outerHTML.replace("kop-warga-box", "kop").replace("kop-warga-center", "kop-c")}
+  <div class="rekap">${document.getElementById("mRekapBox").innerHTML}</div>
+  <table>
+    <thead>${th}</thead>
+    <tbody>${document.getElementById("mTblBody").innerHTML}</tbody>
+  </table>
+</body>
+</html>`;
+
+      document.getElementById("wargaLaporanModal").classList.add("open");
+    }
+
+    function openWargaLaporanPribadi() {
+      if (!currentWarga) return;
+      const kkName = currentWarga.Nama_KK || currentWarga.Nama_Kepala_Keluarga || "Warga";
+      const kepala = currentWarga.Nama_Kepala_Keluarga || kkName;
+      const noAgt = currentWarga.No_Anggota || "-";
+      const myRows = getMySetoran();
+
+      populateLaporanModal({
+        judul: `LAPORAN RIWAYAT PRIBADI - ${String(kkName).toUpperCase()}`,
+        tuanNama: `${kepala} (KK: ${kkName} · No. AGT: ${noAgt})`,
+        periodeText: `Rekap Pribadi Anggota`,
+        lokasiText: currentWarga.Alamat || dbState.info.Alamat || "-",
+        catatanText: `Status keanggotaan: ${currentWarga.Status_Anggota || "Aktif"}`,
+        rows: myRows,
+        fileBaseName: `riwayat-${kkName}-${noAgt}`
+      });
+    }
+
+    function openWargaLaporanPestaById(spId) {
+      const sp = dbState.sudahPesta.find((x) => String(x.ID) === String(spId));
+      if (!sp) return;
+      const rows = getSetoranForPestaRecord(sp);
+      const periodeStr = `${sp.Tahun_Ke || "-"} · ${sp.Periode_Bulan || ""} ${sp.Periode_Tahun || ""} (${sp.Tanggal_Pesta || "-"})`;
+
+      populateLaporanModal({
+        judul: `LAPORAN PESTA ANGGOTA - ${String(sp.Nama_Anggota || "").toUpperCase()}`,
+        tuanNama: sp.Nama_Anggota || "-",
+        periodeText: periodeStr,
+        lokasiText: sp.Lokasi_Pesta || dbState.info.Alamat || "-",
+        catatanText: sp.Catatan || "",
+        rows,
+        fileBaseName: `laporan-pesta-${sp.Nama_Anggota || "anggota"}`
+      });
+    }
+
+    function closeWargaLaporanModal() {
+      document.getElementById("wargaLaporanModal").classList.remove("open");
+    }
+
+    function downloadWargaLaporanFile() {
+      if (!lastModalHtmlSnapshot) return;
+      const blob = new Blob([lastModalHtmlSnapshot], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = lastModalFileName;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderRapatCard(rp) {
+      const peserta = hasMeaningfulText(rp.Peserta) ? String(rp.Peserta).trim() : "";
+      const kesepakatan = hasMeaningfulText(rp.Hasil_Kesepakatan) ? String(rp.Hasil_Kesepakatan).trim() : "";
+      const keputusan = hasMeaningfulText(rp.Catatan_Keputusan || rp.Keputusan)
+        ? String(rp.Catatan_Keputusan || rp.Keputusan).trim()
+        : "";
+      const usulan = hasMeaningfulText(rp.Usulan_Penerima) ? String(rp.Usulan_Penerima).trim() : "";
+      const dok = hasMeaningfulText(rp.Dokumentasi) ? String(rp.Dokumentasi).trim() : "";
+      const tgl = hasMeaningfulText(rp.Tanggal_Rapat || rp.Tanggal)
+        ? String(rp.Tanggal_Rapat || rp.Tanggal).trim()
+        : "";
+
+      const judulUtama = peserta || kesepakatan || keputusan || "Catatan Rapat Warga";
+      const metaLines = [];
+      if (tgl) metaLines.push(`Tanggal: ${escTxt(tgl)}`);
+      if (usulan) metaLines.push(`Usulan Penerima: ${escTxt(usulan)}`);
+      if (kesepakatan && kesepakatan !== judulUtama) metaLines.push(`Hasil Kesepakatan: ${escTxt(kesepakatan)}`);
+      if (keputusan && keputusan !== judulUtama) metaLines.push(`Keputusan: ${escTxt(keputusan)}`);
+      if (dok) metaLines.push(`Dokumentasi: ${escTxt(dok)}`);
+
+      return `
+        <div class="info-card">
+          <div class="info-card-row">
+            <div style="font-size:13.5px;font-weight:800;color:#0f172a;">${escTxt(judulUtama)}</div>
+            ${tgl ? `<span class="badge-ok">${escTxt(tgl)}</span>` : ""}
+          </div>
+          ${metaLines.length
+            ? `<div style="font-size:12px;color:#334155;margin-top:6px;line-height:1.5;">${metaLines.join("<br/>")}</div>`
+            : `<div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">Catatan rapat telah tercatat.</div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderWargaDashboard() {
+      if (!currentWarga) return;
+      applySystemLogoAndBrand();
+
+      const kkName = currentWarga.Nama_KK || currentWarga.Nama_Kepala_Keluarga || "Warga";
+      const kepala = currentWarga.Nama_Kepala_Keluarga || kkName;
+      const noAgt = currentWarga.No_Anggota || "-";
+
+      document.getElementById("wargaHaloTitle").textContent = `Halo ${kkName},`;
+      document.getElementById("wargaMemberSub").textContent = `${kepala} · No. AGT: ${noAgt}`;
+      document.getElementById("badgeJadwalCount").textContent = String(dbState.jadwal.length || 0);
+      document.getElementById("badgeRapatCount").textContent = String(dbState.rapat.length || 0);
+
+      const mySetoran = getMySetoran();
+      const lunasCount = mySetoran.filter((r) => normStr(r.Status) === "lunas").length;
+      const pct = mySetoran.length ? Math.round((lunasCount / mySetoran.length) * 100) : 0;
+      const totalUang = mySetoran.reduce((a, r) => a + sumSetoranRow(r), 0);
+      const totalBeras = mySetoran.reduce((a, r) => a + (Number(r.Beras_Kg) || 0), 0);
+
+      document.getElementById("wargaDonutRing").style.setProperty("--pct", `${pct}%`);
+      document.getElementById("wargaDonutText").textContent = `${pct}%`;
+      document.getElementById("wargaProgTitle").textContent = `Progres Stor (${fmtRp(totalUang)})`;
+      document.getElementById("wargaProgSub").textContent = `${lunasCount} dari ${Math.max(1, mySetoran.length)} Setoran Lunas · ${totalBeras} kg Beras`;
+      document.getElementById("wargaProgBar").style.width = `${pct}%`;
+
+      const periods = dbState.jadwal.length ? dbState.jadwal : [
+        { Tahun_Ke: "Tahun Ke-1", Penerima_Pesta: dbState.info.Tuan_Pesta || "Jadwal Pesta", Tanggal_Pesta: "-" }
+      ];
+      document.getElementById("wargaPeriodCarousel").innerHTML = periods.map((p) => `
+        <div class="period-card" onclick="openWargaPage('jadwal')">
+          <div class="p-title">${escTxt(p.Tahun_Ke || "Periode Pesta")}</div>
+          <div class="p-sub">${escTxt(p.Penerima_Pesta || "-")}</div>
+          <div class="p-foot">
+            <span>${escTxt(p.Tanggal_Pesta || "-")}</span>
+            <span>→</span>
+          </div>
+        </div>
+      `).join("");
+
+      const dailyItems = mySetoran.slice().reverse().slice(0, switchIsOn ? 4 : 2);
+      document.getElementById("wargaDailyFeed").innerHTML = dailyItems.length
+        ? dailyItems.map((r) => {
+            const ok = normStr(r.Status) === "lunas";
+            return `
+              <div class="info-card">
+                <div class="info-card-row">
+                  <div>
+                    <div style="font-size:13px;font-weight:800;">Stor ${fmtRp(sumSetoranRow(r))} · ${Number(r.Beras_Kg) || 0} kg</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
+                      Tanggal: ${escTxt(r.Tanggal_Setor || "-")}${hasMeaningfulText(r.Catatan) ? " · " + escTxt(r.Catatan) : ""}
+                    </div>
+                  </div>
+                  <span class="${ok ? "badge-ok" : "badge-wait"}">${escTxt(r.Status || "Lunas")}</span>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="info-card" style="font-size:12.5px;color:var(--text-muted);">Belum ada aktivitas stor tercatat untuk akun ini.</div>`;
+
+      document.getElementById("wargaSetoranDetailList").innerHTML = mySetoran.length
+        ? mySetoran.map((r) => {
+            const ok = normStr(r.Status) === "lunas";
+            const extras = dbState.dynamicCols
+              .filter((c) => (Number(r[c]) || 0) > 0)
+              .map((c) => `${cleanLbl(c)}: ${fmtRp(r[c])}`);
+            return `
+              <div class="info-card">
+                <div class="info-card-row">
+                  <strong style="font-size:13.5px;">Total: ${fmtRp(sumSetoranRow(r))} · Beras ${Number(r.Beras_Kg) || 0} kg</strong>
+                  <span class="${ok ? "badge-ok" : "badge-wait"}">${escTxt(r.Status || "Lunas")}</span>
+                </div>
+                <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">
+                  Tgl: ${escTxt(r.Tanggal_Setor || "-")} · Wajib: ${fmtRp(r.Wajib)}${extras.length ? " · " + extras.join(", ") : ""}
+                </div>
+                ${hasMeaningfulText(r.Catatan) ? `<div style="font-size:11.5px;margin-top:3px;">Catatan: ${escTxt(r.Catatan)}</div>` : ""}
+              </div>
+            `;
+          }).join("")
+        : `<div class="info-card" style="font-size:12.5px;color:var(--text-muted);">Belum ada data setoran pribadi.</div>`;
+
+      document.getElementById("wargaSudahPestaDetailList").innerHTML = dbState.sudahPesta.length
+        ? dbState.sudahPesta.map((sp) => {
+            const pRows = getSetoranForPestaRecord(sp);
+            const pRekap = buildRekapRows(pRows);
+            return `
+              <div class="info-card">
+                <div class="info-card-row">
+                  <strong style="font-size:13.5px;">${escTxt(sp.Nama_Anggota || "-")} · ${escTxt(sp.Tahun_Ke || "-")}</strong>
+                  <button type="button" class="btn-eye-pill" onclick="openWargaLaporanPestaById('${escTxt(sp.ID)}')">👁️ Laporan</button>
+                </div>
+                <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">
+                  ${escTxt(sp.Periode_Bulan || "")} ${escTxt(sp.Periode_Tahun || "")} (${escTxt(sp.Tanggal_Pesta || "-")}) · ${escTxt(sp.Lokasi_Pesta || "-")}
+                </div>
+                <div style="font-size:12px;font-weight:700;color:#1e3a66;margin-top:4px;">
+                  Hasil: ${pRekap.count} penyumbang · ${fmtRp(pRekap.totalUang)} · ${pRekap.beras} kg beras
+                </div>
+                ${hasMeaningfulText(sp.Catatan) ? `<div style="font-size:11.5px;margin-top:2px;">${escTxt(sp.Catatan)}</div>` : ""}
+              </div>
+            `;
+          }).join("")
+        : `<div class="info-card" style="font-size:12.5px;color:var(--text-muted);">Belum ada catatan riwayat pesta.</div>`;
+
+      document.getElementById("wargaJadwalDetailList").innerHTML = dbState.jadwal.length
+        ? dbState.jadwal.map((j) => `
+            <div class="info-card">
+              <div class="info-card-row">
+                <strong style="font-size:13.5px;">${escTxt(j.Penerima_Pesta || "-")} (${escTxt(j.Tahun_Ke || "-")})</strong>
+                <span class="badge-ok">${escTxt(j.Status_Kegiatan || "Terjadwal")}</span>
+              </div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">
+                Tanggal: ${escTxt(j.Tanggal_Pesta || "-")} · Lokasi: ${escTxt(j.Lokasi_Pesta || "-")}
+              </div>
+              ${hasMeaningfulText(j.Hasil_Kesepakatan) ? `<div style="font-size:12px;margin-top:3px;">Kesepakatan: ${escTxt(j.Hasil_Kesepakatan)}</div>` : ""}
+            </div>
+          `).join("")
+        : `<div class="info-card" style="font-size:12.5px;color:var(--text-muted);">Belum ada jadwal pesta.</div>`;
+
+      document.getElementById("wargaRapatDetailList").innerHTML = dbState.rapat.length
+        ? dbState.rapat.map(renderRapatCard).join("")
+        : `<div class="info-card" style="font-size:12.5px;color:var(--text-muted);">Belum ada catatan rapat.</div>`;
+
+      document.getElementById("wargaProfilDetailBox").innerHTML = `
+        <div style="line-height:1.85;font-size:13px;">
+          <div><strong>Nama KK:</strong> ${escTxt(kkName)}</div>
+          <div><strong>No. AGT:</strong> ${escTxt(noAgt)}</div>
+          <div><strong>Kepala Keluarga:</strong> ${escTxt(kepala)}</div>
+          <div><strong>Alamat:</strong> ${escTxt(currentWarga.Alamat || dbState.info.Alamat || "-")}</div>
+          <div><strong>No. HP:</strong> ${escTxt(currentWarga.No_HP || "-")}</div>
+          <div><strong>Status:</strong> <span class="badge-ok">${escTxt(currentWarga.Status_Anggota || "Aktif")}</span></div>
+        </div>
+      `;
+    }
+
+    loadLocalAdminSnapshot();
+    applySystemLogoAndBrand();
+
+    try {
+      const savedAuth = sessionStorage.getItem(WARGA_AUTH_KEY);
+      if (savedAuth) {
+        currentWarga = JSON.parse(savedAuth);
+        document.getElementById("wargaLoginView").style.display = "none";
+        document.getElementById("wargaMainView").style.display = "block";
+        renderWargaDashboard();
+      }
+    } catch (e) {}
+
+    fetchAppsScriptDatabase(false);
+
+    window.addEventListener("storage", (ev) => {
+      if (ev.key === ADMIN_STORE_KEY) {
+        loadLocalAdminSnapshot();
+        applySystemLogoAndBrand();
+        if (currentWarga) {
+          syncCurrentWargaRecord();
+          renderWargaDashboard();
+        }
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && currentWarga) {
+        loadLocalAdminSnapshot();
+        renderWargaDashboard();
+        fetchAppsScriptDatabase(false);
+      }
+    });
+  </script>
+</body>
+</html>
